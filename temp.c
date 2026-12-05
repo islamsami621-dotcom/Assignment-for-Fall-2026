@@ -1,24 +1,26 @@
-#include <stdio.h>
-
-int main() {
-    int num;
-    printf("Enter your number: ");
-    scanf("%d", &num);
-
-    for (int i = 1; i <= num; i++) {
-        // Print leading spaces
-        for (int j = 1; j <= num - i; j++) {
-            printf(" ");
-        }
-
-        int val = 1; // First number in every row is always 1
-        for (int k = 1; k <= i; k++) {
-            printf("%d ", val);
-            val = val * (i - k) / k;
-        }
-
-        printf("\n");
+#include<stdio.h>
+int main(){
+    int num,position,value;
+    printf("Enter your array element: ");
+    scanf("%d",&num);
+    int arr[num];
+    for(int i=0;i<num;i++){
+    scanf("%d",&arr[i]);
     }
-
+    printf("Enter your position ");
+    scanf("%d",&position);
+    if(position<0||position>(num+1)){
+    printf("Invalid position: ");
+    return 0;
+    }
+    printf("Enter your value: ");
+    scanf("%d",&value);
+    for(int i=num;i>=position;i--){
+        arr[i]=arr[i-1];
+    }
+    arr[position-1]=value;
+    for(int i=0;i<num+1;i++){
+        printf("%d",arr[i]);
+    }
     return 0;
 }
